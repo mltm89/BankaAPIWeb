@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="BankaKoprusuDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Kartlar">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Musteri_ID" Type="Int32" />
+    <Property Name="KartNo" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+    <Property Name="SonKullanmaAy" Type="String" MaxLength="2" FixedLength="false" Unicode="true" />
+    <Property Name="SonKullanmaYil" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+    <Property Name="CVV" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Musteriler" Relationship="Self.FK_Kartlar_Musteriler" FromRole="Kartlar" ToRole="Musteriler" />
+  </EntityType>
+  <EntityType Name="Musteriler">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Isim" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Soyisim" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="HesapBakiye" Type="Decimal" Precision="18" Scale="2" />
+    <NavigationProperty Name="Kartlar" Relationship="Self.FK_Kartlar_Musteriler" FromRole="Musteriler" ToRole="Kartlar" />
+  </EntityType>
+  <EntityType Name="PosMusterileri">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MusteriNumarasi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="MusteriSifre" Type="String" MaxLength="8" FixedLength="false" Unicode="true" />
+    <Property Name="WebSiteAdi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Bakiye" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Durum" Type="Boolean" />
+  </EntityType>
+  <Association Name="FK_Kartlar_Musteriler">
+    <End Role="Musteriler" Type="Self.Musteriler" Multiplicity="0..1" />
+    <End Role="Kartlar" Type="Self.Kartlar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Musteriler">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Kartlar">
+        <PropertyRef Name="Musteri_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="BankaKoprusuEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Kartlar" EntityType="Self.Kartlar" />
+    <EntitySet Name="Musteriler" EntityType="Self.Musteriler" />
+    <EntitySet Name="PosMusterileri" EntityType="Self.PosMusterileri" />
+    <AssociationSet Name="FK_Kartlar_Musteriler" Association="Self.FK_Kartlar_Musteriler">
+      <End Role="Musteriler" EntitySet="Musteriler" />
+      <End Role="Kartlar" EntitySet="Kartlar" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

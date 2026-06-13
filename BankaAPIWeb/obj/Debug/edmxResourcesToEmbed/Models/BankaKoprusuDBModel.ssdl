@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="BankaKoprusuDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Kartlar">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Musteri_ID" Type="int" />
+    <Property Name="KartNo" Type="nvarchar" MaxLength="25" />
+    <Property Name="SonKullanmaAy" Type="nvarchar" MaxLength="2" />
+    <Property Name="SonKullanmaYil" Type="nvarchar" MaxLength="4" />
+    <Property Name="CVV" Type="nvarchar" MaxLength="3" />
+  </EntityType>
+  <EntityType Name="Musteriler">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Isim" Type="nvarchar" MaxLength="50" />
+    <Property Name="Soyisim" Type="nvarchar" MaxLength="50" />
+    <Property Name="HesapBakiye" Type="decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="PosMusterileri">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MusteriNumarasi" Type="nvarchar" MaxLength="10" />
+    <Property Name="MusteriSifre" Type="nvarchar" MaxLength="8" />
+    <Property Name="WebSiteAdi" Type="nvarchar" MaxLength="20" />
+    <Property Name="Bakiye" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Durum" Type="bit" />
+  </EntityType>
+  <Association Name="FK_Kartlar_Musteriler">
+    <End Role="Musteriler" Type="Self.Musteriler" Multiplicity="0..1" />
+    <End Role="Kartlar" Type="Self.Kartlar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Musteriler">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Kartlar">
+        <PropertyRef Name="Musteri_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="BankaKoprusuDBModelStoreContainer">
+    <EntitySet Name="Kartlar" EntityType="Self.Kartlar" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Musteriler" EntityType="Self.Musteriler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PosMusterileri" EntityType="Self.PosMusterileri" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Kartlar_Musteriler" Association="Self.FK_Kartlar_Musteriler">
+      <End Role="Musteriler" EntitySet="Musteriler" />
+      <End Role="Kartlar" EntitySet="Kartlar" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
